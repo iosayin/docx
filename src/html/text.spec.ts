@@ -416,6 +416,12 @@ describe("htmlToContent: text", () => {
             ).toBe(paragraphs(paragraph(text("ab", { smallCaps: true }))));
         });
 
+        it("keeps text-transform: uppercase where font-variant: normal turns off the small caps around it", () => {
+            expect(
+                html('<p style="font-variant: small-caps">a<span style="font-variant: normal; text-transform: uppercase">b</span></p>'),
+            ).toContain('<w:caps/><w:smallCaps w:val="false"/></w:rPr><w:t xml:space="preserve">b</w:t>');
+        });
+
         it("writes letter-spacing in twips", () => {
             expect(html('<p><span style="letter-spacing: 2pt">a</span><span style="letter-spacing: -1px">b</span></p>')).toBe(
                 paragraphs(paragraph(text("a", { characterSpacing: 40 }), text("b", { characterSpacing: -15 }))),

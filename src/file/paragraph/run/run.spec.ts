@@ -225,6 +225,34 @@ describe("Run", () => {
                 "w:r": [{ "w:rPr": [{ "w:caps": {} }] }],
             });
         });
+
+        it("should write w:caps on and w:smallCaps off when allCaps is true and smallCaps is false", () => {
+            const tree = new Formatter().format(new Run({ allCaps: true, smallCaps: false }));
+            expect(tree).to.deep.equal({
+                "w:r": [{ "w:rPr": [{ "w:caps": {} }, { "w:smallCaps": { _attr: { "w:val": false } } }] }],
+            });
+        });
+
+        it("should write w:caps off and w:smallCaps on when allCaps is false and smallCaps is true", () => {
+            const tree = new Formatter().format(new Run({ allCaps: false, smallCaps: true }));
+            expect(tree).to.deep.equal({
+                "w:r": [{ "w:rPr": [{ "w:caps": { _attr: { "w:val": false } } }, { "w:smallCaps": {} }] }],
+            });
+        });
+
+        it("should write both off when both are false", () => {
+            const tree = new Formatter().format(new Run({ allCaps: false, smallCaps: false }));
+            expect(tree).to.deep.equal({
+                "w:r": [{ "w:rPr": [{ "w:caps": { _attr: { "w:val": false } } }, { "w:smallCaps": { _attr: { "w:val": false } } }] }],
+            });
+        });
+
+        it("should write only w:smallCaps when both are true", () => {
+            const tree = new Formatter().format(new Run({ allCaps: true, smallCaps: true }));
+            expect(tree).to.deep.equal({
+                "w:r": [{ "w:rPr": [{ "w:smallCaps": {} }] }],
+            });
+        });
     });
 
     describe("#strike()", () => {

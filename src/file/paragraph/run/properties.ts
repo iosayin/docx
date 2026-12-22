@@ -325,11 +325,13 @@ export class RunProperties extends IgnoreIfEmptyXmlComponent {
             this.push(new OnOffElement("w:iCs", italicsComplexScript));
         }
 
-        // These two are mutually exclusive
+        // Only one of these two can be on, and small caps are kept when both are. Turning one off doesn't leave out the other
+        if (options.allCaps !== undefined && !(options.allCaps && options.smallCaps)) {
+            this.push(new OnOffElement("w:caps", options.allCaps));
+        }
+
         if (options.smallCaps !== undefined) {
             this.push(new OnOffElement("w:smallCaps", options.smallCaps));
-        } else if (options.allCaps !== undefined) {
-            this.push(new OnOffElement("w:caps", options.allCaps));
         }
 
         if (options.strike !== undefined) {
